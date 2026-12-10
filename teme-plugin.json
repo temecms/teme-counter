@@ -1,0 +1,68 @@
+{
+    "manifest": 1,
+    "name": "teme/counter",
+    "code": "counter",
+    "label": "Teme Counter",
+    "description": "Counts page views on your server without cookies or an external service.",
+    "version": "0.1.0",
+    "requires": {
+        "teme": "^1.23"
+    },
+    "plugin": "Teme\\Counter\\CounterPlugin",
+    "capabilities": [
+        "figures.provide",
+        "jobs"
+    ],
+    "owns": {
+        "tables": [
+            "counter_hits",
+            "counter_daily"
+        ]
+    },
+    "jobs": [
+        {
+            "key": "fold-hits",
+            "label": "Fold page views"
+        },
+        {
+            "key": "prune-counts",
+            "label": "Prune old page view counts"
+        }
+    ],
+    "schedules": [
+        {
+            "job": "fold-hits",
+            "every": "minute"
+        },
+        {
+            "job": "prune-counts",
+            "every": "day"
+        }
+    ],
+    "contributes": {
+        "provides": [
+            "figures"
+        ],
+        "figures": {
+            "beacon": true
+        },
+        "settings": [
+            {
+                "key": "retention_months",
+                "type": "select",
+                "label": "Keep counts for",
+                "description": "The default is 13 months. CNIL guidance recommends keeping data collected by exempt audience-measurement trackers for up to 25 months.",
+                "default": "months-13",
+                "options": {
+                    "months-3": "3 months",
+                    "months-6": "6 months",
+                    "months-13": "13 months",
+                    "months-25": "25 months"
+                }
+            }
+        ]
+    },
+    "workerSafe": true,
+    "author": "Teme CMS",
+    "homepage": "https://github.com/temecms/teme-counter"
+}

@@ -1,0 +1,15 @@
+{
+    "name": "teme/counter",
+    "description": "Private, first-party page view counts for Teme.",
+    "type": "teme-plugin",
+    "license": "MIT",
+    "require": {
+        "php": "^8.4",
+        "teme/contracts": "^1.23"
+    },
+    "autoload": {
+        "psr-4": {
+            "Teme\\Counter\\": "src/"
+        }
+    }
+}
