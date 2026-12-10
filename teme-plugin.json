@@ -3,7 +3,7 @@
     "name": "teme/counter",
     "code": "counter",
     "label": "Teme Counter",
-    "description": "Counts page views on your server without cookies or an external service.",
+    "description": "Counts page views on your site without cookies or an external service.",
     "version": "0.1.0",
     "requires": {
         "teme": "^1.23"
