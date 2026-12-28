@@ -14,7 +14,7 @@
     },
     "require": {
         "php": "^8.4",
-        "teme/contracts": "^1.23.1"
+        "teme/contracts": "^1.24"
     },
     "autoload": {
         "psr-4": {

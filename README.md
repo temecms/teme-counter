@@ -1,6 +1,6 @@
 # Teme Counter
 
-Teme Counter is a free, first-party plugin for Teme 1.23.1 and later. It counts views on your own server without cookies, stored IP addresses, or an external service. Teme displays the counts in the content lists, the editor, and Home, and uses them for **Most read** sorting.
+Teme Counter is a free, first-party plugin for Teme 1.24 and later. It counts views on your own server without cookies, stored IP addresses, or an external service. Teme displays the counts in the content lists, the editor, and Home, and uses them for **Most read** sorting.
 
 ## Set up
 

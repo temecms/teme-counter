@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.1 — 2026-12-28
+
+- Require Teme 1.24 or later. 0.1.0 also named Teme 1.23, where it could not be installed.
+
 ## 0.1.0 — 2026-12-28
 
 - Count first-party page views using Teme's beacon.
