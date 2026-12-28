@@ -6,7 +6,7 @@ Teme Counter is a free, first-party plugin for Teme 1.23.1 and later. It counts 
 
 1. Install `teme/counter` or add its folder to your site's configured plugin paths.
 2. Enable **Teme Counter** in **Plugins** and agree to its capabilities.
-3. In **Plugins → Provider choices**, choose **Teme Counter** for **Figures (views and visitors)**.
+3. If another enabled plugin also supplies figures, choose **Teme Counter** for **Figures (views and visitors)** in **Plugins → Provider choices**. When it is the only one, Teme uses it by itself.
 
 Keep Teme's scheduler and queue workers running. The plugin folds completed minutes into daily totals using the site's time zone. Teme refreshes its figures separately, generally every 15 minutes. Version 0.1 counts page views only.
 
