@@ -12,9 +12,16 @@ Keep Teme's scheduler and queue workers running. The plugin folds completed minu
 
 ## Settings
 
-In **Settings → From plugins → Teme Counter**, **Keep counts for** offers 3, 6, 13, or 25 months. The default is 13 months. A daily job removes totals older than the selected period.
+On the plugin's page, opened from **Plugins**, **Keep counts for** offers 3, 6, 13, or 25 months. The default is 13 months. A daily job removes totals older than the selected period.
 
 **Delete all counts** removes every view the plugin has counted, after asking you to confirm. It can't be undone. Teme keeps its own copy of recent figures, which the plugin can't clear, so old numbers can stay in the lists, the editor, Home and **Most read** for up to 30 days.
+
+## Known limits
+
+- **Views only.** Visitors aren't counted yet ([temecms/teme#1056](https://github.com/temecms/teme/issues/1056)).
+- **Delete all counts doesn't show yet.** Teme 4.9.13 doesn't draw the button for a plugin like this one ([temecms/teme#1901](https://github.com/temecms/teme/issues/1901)). It should appear once Teme fixes that.
+- **Sites with more than 500 posts** may see the right total on Home but no views for some posts, in the lists, the editor and **Most read** ([temecms/teme#1514](https://github.com/temecms/teme/issues/1514)). The plugin still counts them.
+- **Some bots are counted.** A bot that runs a page's scripts looks like a reader.
 
 ## Privacy notice
 

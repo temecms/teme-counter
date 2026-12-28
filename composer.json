@@ -3,6 +3,15 @@
     "description": "Private, first-party page view counts for Teme.",
     "type": "teme-plugin",
     "license": "MIT",
+    "authors": [
+        {
+            "name": "Teme CMS",
+            "homepage": "https://github.com/temecms"
+        }
+    ],
+    "support": {
+        "issues": "https://github.com/temecms/teme-counter/issues"
+    },
     "require": {
         "php": "^8.4",
         "teme/contracts": "^1.23.1"
