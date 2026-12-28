@@ -6,7 +6,7 @@
     "description": "Counts page views on your site without cookies or an external service.",
     "version": "0.1.0",
     "requires": {
-        "teme": "^1.23"
+        "teme": "^1.23.1"
     },
     "plugin": "Teme\\Counter\\CounterPlugin",
     "capabilities": [
@@ -27,6 +27,10 @@
         {
             "key": "prune-counts",
             "label": "Prune old page view counts"
+        },
+        {
+            "key": "delete-counts",
+            "label": "Delete all counts"
         }
     ],
     "schedules": [
@@ -46,6 +50,19 @@
         "figures": {
             "beacon": true
         },
+        "actions": [
+            {
+                "id": "delete-counts",
+                "label": "Delete all counts",
+                "description": "Starts counting again from zero.",
+                "job": "delete-counts",
+                "confirm": {
+                    "title": "Delete all counts?",
+                    "text": "This deletes every view counted so far and can’t be undone. Teme keeps its own copy of recent figures, so old numbers can stay on its screens for up to 30 days.",
+                    "button": "Delete all counts"
+                }
+            }
+        ],
         "settings": [
             {
                 "key": "retention_months",

@@ -1,6 +1,6 @@
 # Teme Counter
 
-Teme Counter is a free, first-party plugin for Teme 1.23 and later in the 1.x series. It counts views on your own server without cookies, stored IP addresses, or an external service. Teme displays the counts in the content lists, the editor, and Home, and uses them for **Most read** sorting.
+Teme Counter is a free, first-party plugin for Teme 1.23.1 and later. It counts views on your own server without cookies, stored IP addresses, or an external service. Teme displays the counts in the content lists, the editor, and Home, and uses them for **Most read** sorting.
 
 ## Set up
 
@@ -14,6 +14,8 @@ Keep Teme's scheduler and queue workers running. The plugin folds completed minu
 
 In **Settings → From plugins → Teme Counter**, **Keep counts for** offers 3, 6, 13, or 25 months. The default is 13 months. A daily job removes totals older than the selected period.
 
+**Delete all counts** removes every view the plugin has counted, after asking you to confirm. It can't be undone. Teme keeps its own copy of recent figures, which the plugin can't clear, so old numbers can stay in the lists, the editor, Home and **Most read** for up to 30 days.
+
 ## Privacy notice
 
 Copy this text to your site's privacy page. Update the retention period in the last sentence if you change the setting.
@@ -22,4 +24,4 @@ Copy this text to your site's privacy page. Update the retention period in the l
 
 ## Tests
 
-From a Teme 1.23 development checkout with a dedicated PostgreSQL test database, run `php artisan test /path/to/teme-counter/tests`.
+From a Teme development checkout with a dedicated PostgreSQL test database, run `php artisan test /path/to/teme-counter/tests`.

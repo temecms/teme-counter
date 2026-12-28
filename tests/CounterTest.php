@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Teme\Contracts\Figures\FigureHit;
 use Teme\Contracts\Figures\FiguresFreshness;
@@ -118,4 +119,34 @@ it('prunes days older than the configured number of calendar months', function (
 
     $this->assertDatabaseMissing('counter_daily', ['day' => $expired->format('Y-m-d')]);
     $this->assertDatabaseHas('counter_daily', ['day' => $kept->format('Y-m-d'), 'views' => 1]);
+});
+
+it('deletes daily totals and waiting views once the person confirms', function (): void {
+    $plugin = $this->plugin(__DIR__.'/..')->enable();
+    $counter = new CounterPlugin(app(SettingsReader::class));
+    $counter->hit(new FigureHit('/', null, '2026-02-14T10:00:00Z'));
+    expect($plugin->runJob('fold-hits')->state)->toBe('finished');
+    $counter->hit(new FigureHit('/', null, '2026-02-14T10:01:00Z'));
+
+    $this->actingAs(Auth::getProvider()->retrieveById($this->person('administrator')->id))
+        ->post(route('plugins.actions.run', ['code' => 'counter', 'action' => 'delete-counts']), ['confirmed' => true])
+        ->assertInertiaFlash('toast.type', 'success');
+
+    $this->assertDatabaseCount('counter_daily', 0);
+    $this->assertDatabaseCount('counter_hits', 0);
+});
+
+it('keeps every count when the deletion was not confirmed', function (): void {
+    $plugin = $this->plugin(__DIR__.'/..')->enable();
+    $counter = new CounterPlugin(app(SettingsReader::class));
+    $counter->hit(new FigureHit('/', null, '2026-02-14T10:00:00Z'));
+    expect($plugin->runJob('fold-hits')->state)->toBe('finished');
+    $counter->hit(new FigureHit('/', null, '2026-02-14T10:01:00Z'));
+
+    $this->actingAs(Auth::getProvider()->retrieveById($this->person('administrator')->id))
+        ->post(route('plugins.actions.run', ['code' => 'counter', 'action' => 'delete-counts']))
+        ->assertInertiaFlash('toast.message', 'Confirm that you want to run “Delete all counts”.');
+
+    $this->assertDatabaseCount('counter_daily', 1);
+    $this->assertDatabaseCount('counter_hits', 1);
 });

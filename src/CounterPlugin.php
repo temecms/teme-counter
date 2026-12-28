@@ -45,6 +45,7 @@ final readonly class CounterPlugin implements HandlesFigureHits, HasFigures, Plu
         return [
             'fold-hits' => new FoldHits($this->settings),
             'prune-counts' => new PruneCounts($this->settings),
+            'delete-counts' => new DeleteCounts,
         ];
     }
 }

@@ -74,6 +74,17 @@ final class CounterStore
         DB::table('counter_daily')->where('day', '<', $cutoff->format('Y-m-d'))->delete();
     }
 
+    /** Deletes the daily totals and the views still waiting to be folded. */
+    public function deleteAll(): void
+    {
+        DB::transaction(function (): void {
+            // The same lock, taken first, as a fold: neither can deadlock the other.
+            DB::statement('LOCK TABLE counter_daily IN SHARE ROW EXCLUSIVE MODE');
+            DB::table('counter_hits')->delete();
+            DB::table('counter_daily')->delete();
+        });
+    }
+
     /** Returns the totals and freshness from one PostgreSQL snapshot. */
     public function figures(FiguresQuery $query): FiguresAnswer
     {
