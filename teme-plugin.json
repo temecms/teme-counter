@@ -6,7 +6,7 @@
     "description": "Counts views and visitors on your site without cookies or an external service.",
     "version": "0.2.0",
     "requires": {
-        "teme": "^1.43"
+        "teme": "^2.0"
     },
     "plugin": "Teme\\Counter\\CounterPlugin",
     "capabilities": [
