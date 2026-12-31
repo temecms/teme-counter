@@ -1,6 +1,6 @@
 {
     "name": "teme/counter",
-    "description": "Private, first-party page view counts for Teme.",
+    "description": "Private, first-party counts of views and visitors for Teme.",
     "type": "teme-plugin",
     "license": "MIT",
     "authors": [
@@ -14,7 +14,7 @@
     },
     "require": {
         "php": "^8.4",
-        "teme/contracts": "^1.24"
+        "teme/contracts": "^1.43"
     },
     "autoload": {
         "psr-4": {

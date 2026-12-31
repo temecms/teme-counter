@@ -1,7 +1,9 @@
 # Teme findings
 
-- [temecms/teme#1059](https://github.com/temecms/teme/issues/1059) — Fixed in Teme 1.23.1: settings buttons ask for confirmation. **Delete all counts** uses it. Teme 1.23.0 ignores `confirm` on these buttons, and Teme 1.23.1 and 1.23.2 still give their plugin kit as 1.23.0, so the plugin requires 1.24.
-- [temecms/teme#1902](https://github.com/temecms/teme/issues/1902) — A figures plugin can't tell Teme to clear its cached figures (`item_figures`). A sync asks for the last two days only, and days or items left out of the answer keep their old rows. After **Delete all counts**, old numbers can stay on Teme's screens for up to 30 days; the confirmation and the README say so.
-- [temecms/teme#1056](https://github.com/temecms/teme/issues/1056) — The beacon needs a daily visitor code to count distinct visitors. Counter 0.1 supplies views only.
-- [temecms/teme#1514](https://github.com/temecms/teme/issues/1514) — A sync asks about 500 items, those never fetched first, and an item with no answer stays "never fetched". On a site with more than 500 unread items, later ones are never asked about, so their views never reach the lists, the editor or **Most read**. Seen on a site with over 6,000 posts: the site total was right, the posts' own views were missing. The plugin's own counts are correct.
-- [temecms/teme#1901](https://github.com/temecms/teme/issues/1901) — Seen on Teme 4.9.13: a plugin with no area of its own has no Overview tab, and its settings page skips `contributes.actions` because "the Overview already draws these actions" (`resources/js/pages/settings/group.tsx`, `!bare`). The server sends the action, but **Delete all counts** is drawn nowhere until Teme fixes this.
+What building this plugin found in Teme. All of it is fixed in Teme 5.0 or earlier, which this version needs.
+
+- [temecms/teme#1059](https://github.com/temecms/teme/issues/1059): settings buttons ask for confirmation. **Delete all counts** uses it.
+- [temecms/teme#1901](https://github.com/temecms/teme/issues/1901): the button of a plugin with no area of its own was drawn nowhere.
+- [temecms/teme#1514](https://github.com/temecms/teme/issues/1514): on a site with more than 500 posts, some posts' views never reached Teme's screens.
+- [temecms/teme#1056](https://github.com/temecms/teme/issues/1056): each view carries a code of the day for its reader, so visitors can be counted.
+- [temecms/teme#1902](https://github.com/temecms/teme/issues/1902): a plugin that deleted its counts can have Teme drop what it kept of them.
