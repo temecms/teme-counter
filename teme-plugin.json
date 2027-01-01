@@ -3,10 +3,10 @@
     "name": "teme/counter",
     "code": "counter",
     "label": "Teme Counter",
-    "description": "Counts page views on your site without cookies or an external service.",
-    "version": "0.1.1",
+    "description": "Counts views and visitors on your site without cookies or an external service.",
+    "version": "0.2.0",
     "requires": {
-        "teme": "^1.24"
+        "teme": "^2.0"
     },
     "plugin": "Teme\\Counter\\CounterPlugin",
     "capabilities": [
@@ -16,7 +16,8 @@
     "owns": {
         "tables": [
             "counter_hits",
-            "counter_daily"
+            "counter_daily",
+            "counter_visitors"
         ]
     },
     "jobs": [
@@ -58,7 +59,7 @@
                 "job": "delete-counts",
                 "confirm": {
                     "title": "Delete all counts?",
-                    "text": "This deletes every view counted so far and can’t be undone. Teme keeps its own copy of recent figures, so old numbers can stay on its screens for up to 30 days.",
+                    "text": "This deletes every view and visitor counted so far, on this page and on Teme’s screens. It can’t be undone.",
                     "button": "Delete all counts"
                 }
             }
